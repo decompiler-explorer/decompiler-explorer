@@ -241,6 +241,13 @@ services:
             context: runners/decompiler
             target: kuna
 
+    fission:
+        <<: *default-decompiler-options
+        image: ${IMAGE_NAME:-decompiler_explorer}:fission
+        build:
+            context: runners/decompiler
+            target: fission
+
 networks:
     backend_net:
 

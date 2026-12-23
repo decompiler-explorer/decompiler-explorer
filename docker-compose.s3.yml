@@ -43,6 +43,8 @@ services:
         <<: *default-decompiler-options
     kuna:
         <<: *default-decompiler-options
+    fission:
+        <<: *default-decompiler-options
 
 
 secrets:
