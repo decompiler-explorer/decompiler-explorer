@@ -241,6 +241,13 @@ services:
             context: runners/decompiler
             target: kuna
 
+    zword:
+        <<: *default-decompiler-options
+        image: ${IMAGE_NAME:-decompiler_explorer}:zword
+        build:
+            context: runners/decompiler
+            target: zword
+
 networks:
     backend_net:
 

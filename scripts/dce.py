@@ -36,7 +36,8 @@ DECOMPILERS = [
     ('reko',        'Reko'),
     ('retdec',      'RetDec'),
     ('revng',       'rev.ng'),
-    ('snowman',     'Snowman')
+    ('snowman',     'Snowman'),
+    ('zword',       'Zword')
 ]
 
 if not (BASE_DIR / 'runners' / 'decompiler' / 'tools' / 'binja' / 'license.dat').exists():
