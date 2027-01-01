@@ -76,3 +76,5 @@ services:
         <<: *default-decompiler-options
     kuna:
         <<: *default-decompiler-options
+    zword:
+        <<: *default-decompiler-options
