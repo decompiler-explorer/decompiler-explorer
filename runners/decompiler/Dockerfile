@@ -391,3 +391,27 @@ COPY runner_generic.py .
 RUN python3 decompile_kuna.py --version
 ENTRYPOINT [ "./entrypoint.sh", "decompile_kuna.py" ]
 
+
+# Fission
+FROM base AS fission
+USER root
+ARG FISSION_VERSION=v0.7.0
+ARG FISSION_SHA256=c348f9a5bb3a94746ec1ff30509d38ac36ef6be59c8b8008d9d55640be8e63a2
+RUN curl -fsSL -o /tmp/fission.tar.gz \
+        https://github.com/fission-systems/Fission/releases/download/${FISSION_VERSION}/fission-x86_64-unknown-linux-gnu.tar.gz \
+    && echo "${FISSION_SHA256}  /tmp/fission.tar.gz" | sha256sum -c - \
+    && mkdir /fission \
+    && tar -xzf /tmp/fission.tar.gz -C /fission --strip-components=1 \
+    && rm /tmp/fission.tar.gz
+
+USER decompiler_user
+WORKDIR /home/decompiler_user
+# Function-ID signature packs (hash-checked against the release's resources.lock)
+RUN /fission/bin/fission-install-resources
+COPY decompile_fission.py .
+
+COPY entrypoint.sh .
+COPY runner_generic.py .
+
+RUN python3 decompile_fission.py --version
+ENTRYPOINT [ "./entrypoint.sh", "decompile_fission.py" ]

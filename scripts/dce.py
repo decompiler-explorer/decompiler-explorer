@@ -30,6 +30,7 @@ S3_COMPOSE_FILE = BASE_DIR / 'docker-compose.s3.yml'
 DECOMPILERS = [
     ('angr',        'angr'),
     ('boomerang',   'Boomerang'),
+    ('fission',     'Fission'),
     ('ghidra',      'Ghidra'),
     ('kuna',        'Kuna'),
     ('recstudio',   'REC Studio'),
