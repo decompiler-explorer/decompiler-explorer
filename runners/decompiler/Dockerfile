@@ -391,3 +391,24 @@ COPY runner_generic.py .
 RUN python3 decompile_kuna.py --version
 ENTRYPOINT [ "./entrypoint.sh", "decompile_kuna.py" ]
 
+# Zword
+FROM base AS zword
+USER root
+ARG ZWORD_VERSION=v0.2.7
+ARG ZWORD_SHA256=7b5769fae4e0d02e9e9243eb63dc7c695232bccfc2924b2674ae81abd69e91a6
+RUN curl -fsSL -o /tmp/zword.tar.gz \
+    https://github.com/sai2fast/zword/releases/download/${ZWORD_VERSION}/zword-${ZWORD_VERSION}-x86_64-unknown-linux-gnu.tar.gz \
+    && echo "${ZWORD_SHA256} /tmp/zword.tar.gz" | sha256sum -c - \
+    && mkdir /zword \
+    && tar -xzf /tmp/zword.tar.gz -C /zword --strip-components=1 \
+    && rm /tmp/zword.tar.gz
+
+USER decompiler_user
+WORKDIR /home/decompiler_user
+COPY decompile_zword.py .
+
+COPY entrypoint.sh .
+COPY runner_generic.py .
+
+RUN python3 decompile_zword.py --version
+ENTRYPOINT [ "./entrypoint.sh", "decompile_zword.py" ]
